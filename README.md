@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Revaas AI — AI-Powered Hotel Receptionist
+
+Revaas AI is an experimental AI-powered hotel receptionist designed to help guests get information about a hotel through natural language conversations.
+
+The project combines a local large language model, hotel-specific knowledge, a Python backend, and a Next.js frontend to explore how AI can improve hotel guest experiences.
+
+## Features
+
+- **AI Hotel Receptionist:** Answers guest questions about hotel facilities, rooms, dining, activities, and policies.
+- **Hotel Knowledge Base:** Uses hotel-specific Markdown files as its information source.
+- **Local LLM:** Runs locally using Ollama and Llama 3.2.
+- **FastAPI Backend:** Exposes an API for sending messages to the AI assistant.
+- **Video Generation:** Experimental module for generating hotel promotional videos.
+- **Web Interface:** Next.js-based frontend.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | AI assistant and backend logic |
+| Ollama | Local LLM runtime |
+| Llama 3.2 (3B) | Language model |
+| FastAPI | Backend API |
+| Next.js | Frontend |
+| TypeScript | Frontend development |
+| Faster-Whisper | Speech recognition experiments |
+
+## Project Structure
+
+```text
+revaas-ai/
+├── ai/
+│   ├── knowledge/       # Hotel knowledge files
+│   ├── chat.py          # Terminal-based AI receptionist
+│   ├── api.py           # FastAPI chat backend
+│   ├── video_api.py     # Video generation API
+│   └── video/
+│       ├── generator.py
+│       ├── renderer.py
+│       ├── scenes.py
+│       ├── script.py
+│       ├── voice.py
+│       └── output/
+├── media/
+│   └── revaas/          # Hotel media assets
+├── src/
+│   └── app/             # Next.js application
+├── voice_test.py        # Voice and microphone experiments
+├── requirements.txt
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Install the following:
+
+- Python 3.12+
+- Node.js and npm
+- Ollama
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Cubical0/revaas-ai.git
+cd revaas-ai
+```
+
+### 2. Set up Python
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Set up Ollama
+
+Install Ollama from [ollama.com](https://ollama.com).
+
+Download the model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Ollama should be running locally before starting the assistant.
+
+### 4. Run the AI receptionist
+
+```bash
+python ai/chat.py
+```
+
+### 5. Run the FastAPI backend
+
+```bash
+uvicorn ai.api:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open the interactive API documentation:
+
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+### 6. Run the Next.js frontend
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. A guest sends a question through the chat interface.
+2. The Python backend loads the hotel's knowledge base.
+3. The question and hotel context are sent to the locally running Llama 3.2 model through Ollama.
+4. The model generates a response based on the available hotel information.
+5. The response is returned to the frontend.
 
-## Learn More
+The assistant is designed to avoid inventing hotel details when the required information is not available in its knowledge base.
 
-To learn more about Next.js, take a look at the following resources:
+## Current Status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is under active development. It is currently an experimental local prototype, with ongoing work on conversational AI, voice interaction, and hotel-specific automation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future Improvements
 
-## Deploy on Vercel
+- Real-time voice conversations
+- Speech-to-text and text-to-speech integration
+- Multilingual guest support
+- Hotel booking and reservation integration
+- Persistent conversation history
+- Improved guest-facing interface
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Cubical0**
+
+GitHub: [github.com/Cubical0](https://github.com/Cubical0)
+
+---
+
+*Built to explore practical applications of AI in the hospitality industry.*
