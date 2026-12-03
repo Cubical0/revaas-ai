@@ -1,0 +1,30 @@
+{
+  "title": "Experience Revaas",
+  "duration": 30,
+  "scenes": [
+    {
+      "asset": "hotel.png",
+      "duration": 7.5,
+      "narration": "Revaas Lake View Boutique Hotel, a stylish lake-view boutique hotel in Udaipur, offering comfortable modern stays with warm Rajasthani hospitality and beautiful views of Goverdhan Sagar Lake.",
+      "on_screen_text": "Revaas Lake View Boutique Hotel"
+    },
+    {
+      "asset": "lake.png",
+      "duration": 7.5,
+      "narration": "Enjoy stunning views of Goverdhan Sagar Lake from our rooftop area, perfect for relaxation and taking in the beauty of Udaipur.",
+      "on_screen_text": "Rooftop with Lake Views"
+    },
+    {
+      "asset": "room1.png",
+      "duration": 7.5,
+      "narration": "Our comfortable and modern rooms are designed to provide a relaxing stay, with amenities such as air conditioning, Android TV, and free Wi-Fi.",
+      "on_screen_text": "Modern Rooms with Amenities"
+    },
+    {
+      "asset": "room2.png",
+      "duration": 7.5,
+      "narration": "Revaas offers four room categories to suit your needs, from Heritage King Rooms to Family Rooms, each with its own unique features and views.",
+      "on_screen_text": "Room Categories"
+    }
+  ]
+}
